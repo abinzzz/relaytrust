@@ -66,6 +66,12 @@ Run smoke checks:
 python3 scripts/smoke_test.py
 ```
 
+Publish after creating an empty GitHub repository:
+
+```bash
+scripts/publish_to_github.sh git@github.com:YOUR_NAME/relaytrust.git
+```
+
 ## Product Position
 
 RelayTrust is not only a detector. The intended product is:
