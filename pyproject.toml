@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relaytrust"
+version = "0.1.0"
+description = "AI API relay verification and monitoring platform scaffold."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "RelayTrust" }
+]
+keywords = [
+  "ai",
+  "api",
+  "relay",
+  "verification",
+  "monitoring",
+  "openai",
+  "anthropic",
+  "gemini"
+]
+
+[project.scripts]
+relaytrust-api = "relaytrust.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RelayTrust - AI API Relay Verification</title>
+    <meta
+      name="description"
+      content="RelayTrust verifies AI API relays, checks model authenticity, detects capability downgrades, and monitors trust over time."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="RelayTrust home">
+        <span class="brand-mark">RT</span>
+        <span>RelayTrust</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#detect">Detect</a>
+        <a href="#directory">Directory</a>
+        <a href="#monitoring">Monitor</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="nav-action" href="#detect">Run check</a>
+    </header>
+
+    <main id="top">
+      <section class="hero-band">
+        <div class="hero-copy">
+          <p class="eyebrow">AI API relay trust layer</p>
+          <h1>Verify the model behind the relay before it reaches production.</h1>
+          <p class="lede">
+            RelayTrust checks model authenticity, missing capabilities, protocol drift,
+            usage accounting, and long-context claims, then turns the evidence into
+            reports your team can share.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#detect">Start verification</a>
+            <a class="secondary-link" href="#methodology">View methodology</a>
+          </div>
+        </div>
+
+        <aside class="status-panel" aria-label="Live market signal">
+          <div class="panel-heading">
+            <span>Relay risk snapshot</span>
+            <strong>Live concept</strong>
+          </div>
+          <div class="signal-grid">
+            <div>
+              <span class="metric">87</span>
+              <span class="label">Median trust</span>
+            </div>
+            <div>
+              <span class="metric danger">14%</span>
+              <span class="label">Capability gaps</span>
+            </div>
+            <div>
+              <span class="metric warn">3</span>
+              <span class="label">Protocol drifts</span>
+            </div>
+          </div>
+          <div class="timeline" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="detect" class="workspace-band">
+        <div class="section-heading">
+          <p class="eyebrow">Detector</p>
+          <h2>Run a relay check</h2>
+        </div>
+
+        <div class="detector-layout">
+          <form class="detector-form" id="detectorForm">
+            <fieldset>
+              <legend>Protocol</legend>
+              <div class="segmented" role="radiogroup" aria-label="Protocol">
+                <label><input type="radio" name="protocol" value="anthropic" checked />Claude</label>
+                <label><input type="radio" name="protocol" value="openai" />OpenAI</label>
+                <label><input type="radio" name="protocol" value="gemini" />Gemini</label>
+              </div>
+            </fieldset>
+
+            <label>
+              <span>Base URL</span>
+              <input name="base_url" type="url" value="https://relay.example.com" required />
+            </label>
+
+            <label>
+              <span>Model</span>
+              <input name="model" type="text" value="claude-sonnet-4-6" required />
+            </label>
+
+            <label>
+              <span>API key</span>
+              <input name="api_key" type="password" value="sk-demo-not-sent" autocomplete="off" />
+            </label>
+
+            <fieldset>
+              <legend>Mode</legend>
+              <div class="mode-grid">
+                <label><input type="radio" name="mode" value="quick" />Quick <small>fast signal</small></label>
+                <label><input type="radio" name="mode" value="standard" checked />Standard <small>balanced</small></label>
+                <label><input type="radio" name="mode" value="full" />Full <small>deep evidence</small></label>
+                <label><input type="radio" name="mode" value="long_context" />Long context <small>higher cost</small></label>
+              </div>
+            </fieldset>
+
+            <div class="privacy-note">
+              API keys are not persisted. This prototype uses local demo scoring.
+            </div>
+
+            <button class="submit-button" type="submit">Start verification</button>
+          </form>
+
+          <section class="report-shell" aria-live="polite" aria-label="Verification report">
+            <div class="report-top">
+              <div>
+                <p class="eyebrow">Report</p>
+                <h3 id="reportVerdict">Verified</h3>
+                <p id="reportSummary">Run a check to generate the first trust report.</p>
+              </div>
+              <div class="score-ring" id="scoreRing">
+                <span id="scoreValue">92</span>
+                <small>/100</small>
+              </div>
+            </div>
+
+            <div class="evidence-grid" id="evidenceGrid"></div>
+
+            <div class="report-actions">
+              <button type="button" id="saveMonitor">Save for monitoring</button>
+              <button type="button" id="copyReport">Copy report ID</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="directory" class="directory-band">
+        <div class="section-heading">
+          <p class="eyebrow">Directory</p>
+          <h2>Public relay reputation</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Relay</th>
+                <th>Protocol</th>
+                <th>Trust</th>
+                <th>Pass rate</th>
+                <th>Last issue</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>relay.example.com</td>
+                <td>Claude</td>
+                <td>92</td>
+                <td>98%</td>
+                <td>None in 30d</td>
+                <td><span class="pill pass">Monitored</span></td>
+              </tr>
+              <tr>
+                <td>fast-router.test</td>
+                <td>OpenAI</td>
+                <td>76</td>
+                <td>84%</td>
+                <td>usage drift</td>
+                <td><span class="pill warn">Watch</span></td>
+              </tr>
+              <tr>
+                <td>cheap-relay.test</td>
+                <td>Gemini</td>
+                <td>41</td>
+                <td>53%</td>
+                <td>tool calling missing</td>
+                <td><span class="pill fail">Risk</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="monitoring" class="monitor-band">
+        <div class="section-heading">
+          <p class="eyebrow">Monitoring</p>
+          <h2>From one-time report to production guardrail</h2>
+        </div>
+        <div class="feature-row">
+          <article>
+            <h3>Scheduled probes</h3>
+            <p>Run lightweight checks hourly or daily and escalate when score, latency, or capabilities drift.</p>
+          </article>
+          <article>
+            <h3>Team alerts</h3>
+            <p>Send changes to email, Telegram, Discord, Slack, or a webhook for incident workflows.</p>
+          </article>
+          <article>
+            <h3>CI policy</h3>
+            <p>Fail deploys when a relay drops below a team-defined trust threshold.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="methodology" class="method-band">
+        <div class="section-heading">
+          <p class="eyebrow">Methodology</p>
+          <h2>Evidence categories</h2>
+        </div>
+        <div class="method-grid">
+          <div><strong>Authenticity</strong><span>model consistency, signatures, identity probes</span></div>
+          <div><strong>Capability</strong><span>tools, structured output, PDF, thinking, context</span></div>
+          <div><strong>Protocol</strong><span>field shape, streaming, IDs, usage accounting</span></div>
+          <div><strong>Reliability</strong><span>latency, errors, drift, historical pass rate</span></div>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing-band">
+        <div class="section-heading">
+          <p class="eyebrow">Pricing concept</p>
+          <h2>Free checks, paid monitoring</h2>
+        </div>
+        <div class="pricing-grid">
+          <article>
+            <h3>Free</h3>
+            <p>Public one-time reports and basic checks.</p>
+          </article>
+          <article>
+            <h3>Pro</h3>
+            <p>Private reports, long-context probes, exports, and alerts.</p>
+          </article>
+          <article>
+            <h3>Team</h3>
+            <p>Workspaces, monitoring, CI checks, and API access.</p>
+          </article>
+          <article>
+            <h3>Enterprise</h3>
+            <p>Private deployment, SSO, audit logs, and custom probes.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>RelayTrust prototype</span>
+      <span>Built for transparent AI relay verification.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
